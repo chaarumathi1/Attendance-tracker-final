@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>OTP Verified</title>
+  <style>
+    main.container {
+      margin: 80px auto;
+      max-width: 600px;
+      text-align: center;
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 { color: #2e7d32; }
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+  {% include '_flash.html' %}
+  <main class="container">
+    <h2> OTP Verified</h2>
+    <p>Login successful.</p>
+    <a href="{{ url_for('home') }}">Go to Admin Dashboard</a>
+  </main>
+</body>
+</html>  
+
