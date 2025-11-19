@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Attendance Tracker</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_auth.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  {% include 'header.html' %}
+  {% include '_flash.html' %}
+
+  <main class="auth-wrapper">
+    <section class="auth-card container">
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Login to access your dashboard and mark attendance.</p>
+
+      <form method="post" action="{{ url_for('login') }}" autocomplete="off" class="auth-form">
+
+        <div class="form-row">
+          <label for="user_id">User ID</label>
+          <input
+            id="user_id"
+            name="user_id"
+            type="text"
+            value="{{ request.form.get('user_id', '') }}"
+            placeholder="Enter your User ID"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              name="remember"
+              id="remember"
+              {% if request.form.get('remember') %}checked{% endif %}
+            />
+            Remember me
+          </label>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary auth-btn">Login</button>
+        </div>
+
+        <p class="auth-footnote">
+          Don’t have an account?
+          <a href="{{ url_for('register') }}" class="link-muted">Register here</a>
+        </p>
+
+        <p class="auth-footnote">
+          <a href="{{ url_for('forgot_password') }}" class="link-muted">Forgot your password?</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer auth-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="{{ url_for('home') }}">Home</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+

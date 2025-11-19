@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin OTP — Attendance Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_auth.css') }}">
+</head>
+<body>
+  {% include 'header.html' %}
+  {% include '_flash.html' %}
+  <main class="container">
+    <section class="auth-card">
+      <h2>Admin OTP</h2>
+      <p>An OTP was sent to the admin email. Enter it below to continue.</p>
+
+      <form method="post" action="{{ url_for('admin_otp_verify') }}" class="auth-form">
+        <input type="hidden" name="user_id" value="{{ user_id }}" />
+        <label>One-time code (from email)</label>
+        <input name="otp" type="text" placeholder="Enter code" required />
+
+        <div class="form-row actions" style="margin-top:0.5rem;">
+          <button class="btn btn-primary" type="submit">Verify</button>
+        </div>
+      </form>
+
+      <form method="post" action="{{ url_for('admin_otp_resend') }}" style="display:inline;margin-top:0.6rem;">
+        <input type="hidden" name="user_id" value="{{ user_id }}" />
+        <button class="btn" type="submit">Resend OTP</button>
+      </form>
+
+      <p style="margin-top:0.6rem;"><a href="{{ url_for('login') }}">Back to login</a></p>
+    </section>
+  </main>
+</body>
+</html>
