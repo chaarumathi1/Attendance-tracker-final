@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance Tracker - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style_home.css') }}">
+</head>
+<body>
+  
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo">
+        <a href="{{ url_for('home') }}">Attendance Tracker</a>
+      </div>
+      <nav class="nav">
+        <ul>
+          {% if current_user.is_authenticated %}
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            {% if current_user.is_admin %}
+              <li><a href="{{ url_for('admin') }}">Admin Panel</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+          {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+            <li><a href="{{ url_for('register') }}">Register</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {% include '_flash.html' %}
+
+  
+  <section class="hero">
+    <div class="container hero-content">
+      {% if current_user.is_authenticated %}
+        <h1>Welcome back, {{ current_user.name or current_user.id }}!</h1>
+        <p class="subtitle">Manage your attendance records efficiently and view detailed stats anytime.</p>
+        <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+        {% if current_user.is_admin %}
+          <a class="btn btn-outline" href="{{ url_for('admin') }}">Admin Panel</a>
+        {% endif %}
+      {% else %}
+        <h1>Welcome to Attendance Tracker</h1>
+        <p class="subtitle">A simple web app to record, track, and manage attendance using Google Sheets integration.</p>
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
+        <a class="btn btn-outline" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </section>
+
+  
+  <section class="features">
+    <div class="container">
+      <h2>Why Choose Attendance Tracker?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon-placeholder">📊</div>
+          <h3>Real-Time Sheets Sync</h3>
+          <p>Automatically sync attendance with Google Sheets for accurate and instant updates.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-placeholder">🧾</div>
+          <h3>Easy Reports</h3>
+          <p>Generate attendance summaries and export data whenever needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-placeholder">🔐</div>
+          <h3>Secure Access</h3>
+          <p>Role-based access for admins and users ensures safe and organized management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="about">
+    <div class="container">
+      <h2>About This App</h2>
+      <p>Attendance Tracker helps teams, schools, and organizations simplify attendance management.
+      Built with Flask, it integrates seamlessly with Google Sheets for a lightweight, accessible experience.</p>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; {{ year }} Attendance Tracker. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="{{ url_for('home') }}">Home</a> |
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Contact</a>
+      </div>
+      <div class="social-links">
+        <a href="#"> Twitter</a>
+        <a href="#"> LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+

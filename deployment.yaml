@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: attendance-app
+  labels:
+    app: attendance
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: attendance
+  template:
+    metadata:
+      labels:
+        app: attendance
+    spec:
+      containers:
+        - name: attendance-app
+          image: asia-south1-docker.pkg.dev/my-attendance-tracker-2025/attendance/attendance-app:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: GOOGLE_CREDENTIALS_JSON
+              valueFrom:
+                secretKeyRef:
+                  name: gcp-credentials      
+                  key: GOOGLE_CREDENTIALS_JSON
+            - name: SHEET_ID
+              value: "1Gp_Docab7V9D9YEvA0bTop0nR9mCLG3O6JCZC5tDwS8"
+            - name: FLASK_SECRET
+              value: "my-super-secret"
+            - name: FLASK_BASE_URL
+              value: "http://localhost:5000"
+            - name: SMTP_HOST
+              value: "smtp.gmail.com"
+            - name: SMTP_PORT
+              value: "587"
+            - name: SMTP_USER
+              value: "chaaru07.mathi@gmail.com"
+            - name: SMTP_PASS
+              value: "xuagxozicwerqgde"
+            - name: SENDER_EMAIL
+              value: "chaaru07.mathi@gmail.com"
+            - name: OWNER_EMAIL
+              value: "chaarumathi808@gmail.com"

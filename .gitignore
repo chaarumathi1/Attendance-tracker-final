@@ -1,0 +1,20 @@
+# Ignore virtual environment folders
+venv/
+.env
+__pycache__/
+*.pyc
+
+# Ignore service account or secret files
+service_account.json
+*.json
+
+# Ignore system files
+.DS_Store
+
+# Ignore compiled or temporary files
+*.log
+*.sqlite3
+
+# (optional) Ignore build or docker files if generated
+/build/
+__pycache__/

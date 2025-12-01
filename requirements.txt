@@ -1,0 +1,14 @@
+Flask
+Flask-Login
+bcrypt
+gspread
+python-dotenv
+itsdangerous
+gunicorn
+pandas
+oauth2client
+gspread-dataframe
+Flask-Mail==0.9.1
+redis>=4.5.0
+Flask-Session
+

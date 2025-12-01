@@ -1,0 +1,128 @@
+
+*, *::before, *::after { box-sizing: border-box; }
+
+
+
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f7fa;
+  margin: 0;
+  color: #333;
+}
+
+
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  min-height: calc(100vh - 160px);
+}
+
+.auth-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 520px;
+  padding: 36px;
+}
+
+.auth-title {
+  color: #2a4d9b;
+  font-size: 26px;
+  margin: 0 0 6px 0;
+}
+
+.auth-subtitle {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+
+.auth-form { margin-top: 8px; }
+
+.form-row {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #444;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #2a4d9b;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(42,77,155,0.06);
+}
+
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #444;
+  font-size: 14px;
+}
+
+.field-error {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.btn-primary, .auth-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #2a4d9b;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover, .auth-btn:hover {
+  background-color: #1f3b79;
+}
+
+
+.link-muted { color: #6c757d; text-decoration: none; }
+.link-muted:hover { text-decoration: underline; }
+
+
+.auth-footnote { margin-top: 12px; font-size: 14px; color: #555; }
+
+
+.flash { padding: 12px 18px; border-radius: 6px; font-weight: 500; color: #fff; }
+
+
+@media (max-width: 600px) {
+  .auth-card { padding: 24px; }
+  .auth-wrapper { padding: 40px 12px; }
+}

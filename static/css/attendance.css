@@ -1,0 +1,50 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+:root{
+  --bg:#f5f9ff;
+  --soft-blue:#e8f1ff;
+  --accent:#2b7ddb;
+  --muted:#7b8aa3;
+  --glass-bg: rgba(255,255,255,0.65);
+  --card-shadow: 12px 12px 24px rgba(0,0,0,0.06);
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:#223}
+.dashboard-wrap{min-height:100vh;display:flex;flex-direction:column}
+.dash-header{padding:18px 28px;border-bottom:1px solid rgba(0,0,0,0.03)}
+.center-area{display:flex;justify-content:center;align-items:center;padding:48px}
+.punch-card{
+  width:360px;padding:32px;border-radius:18px;background:var(--glass-bg);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(8px);
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+
+
+.punch-btn{
+  width:220px;height:84px;border-radius:44px;border:none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(240,248,255,0.9));
+  box-shadow:
+    8px 8px 18px rgba(43,125,219,0.06),
+    -8px -8px 18px rgba(255,255,255,0.8),
+    inset 0 -4px 8px rgba(43,125,219,0.03);
+  font-size:20px;font-weight:600;color:var(--accent);
+  cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.punch-btn:hover{transform:translateY(-3px); box-shadow: 6px 10px 24px rgba(43,125,219,0.08)}
+.punch-btn:active{transform:scale(.99)}
+.punch-note{font-size:13px;color:var(--muted)}
+.small-btn{background:none;border:1px solid rgba(43,125,219,0.12);padding:8px 12px;border-radius:8px;cursor:pointer}
+
+
+.modal.hidden{display:none}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,0.25);display:flex;align-items:center;justify-content:center}
+.modal-content{width:420px;background:var(--glass-bg);border-radius:14px;padding:18px;box-shadow:var(--card-shadow);backdrop-filter:blur(6px)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month-label{font-weight:600}
+.mini-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day-cell{height:54px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;background:transparent}
+.day-cell.present{background:linear-gradient(180deg,#e6f3ff,#dff0ff);color:var(--accent);border:1px solid rgba(43,125,219,0.06)}
+.day-cell.missed{background:transparent;color:var(--muted);opacity:0.8;border:1px dashed rgba(0,0,0,0.03)}
+.nav-btn, .close-btn{background:none;border:none;cursor:pointer;font-size:16px}
